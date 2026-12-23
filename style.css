@@ -3,3 +3,141 @@
 @media(max-width:800px){#app{display:flex;flex-direction:column;height:100dvh}header{min-height:52px}header b{font-size:13px}strong{font-size:14px;letter-spacing:2px}.desktop,aside,footer{display:none}.mobile{display:flex}nav{order:5;flex-direction:row;justify-content:space-evenly;padding:4px 0 calc(4px + env(safe-area-inset-bottom));gap:0}nav button{flex-direction:column;width:16%;gap:3px;font-size:10px;height:49px;padding:3px}nav .mobile{display:block}main{flex:1;overflow:auto;display:block}.subject{position:sticky;top:0;background:white;z-index:1;gap:3px}h1{font-size:14px}.primary{padding:9px 11px}.mail{overflow:visible}.sender small{overflow-wrap:anywhere}.sender time{width:100%;padding-left:49px}.notice{margin:14px 0}.lower{height:auto;min-height:210px}.scroll{flex:auto}.tabs{padding:0 4px;gap:0}.tabs button{padding:12px 9px}.bar.mobile{padding:6px 12px;background:#f5f8fc;border-bottom:1px solid var(--b);font-size:12px}.bar.mobile button{padding:5px}.letter{line-height:1.55}dialog .pad{padding:13px}input,select,textarea{font-size:16px}}
 
 .tools{display:flex;align-items:center;gap:8px}h1{overflow-wrap:anywhere}.tabs{scrollbar-width:thin}dialog .value{overflow-wrap:anywhere} @media(max-width:800px){.bar.mobile .grow{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tabs{scrollbar-width:none}}
+
+/* v4 learning controls, keeping existing blue/white CRM shell */
+.studygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.metric{border:1px solid #dce3ea;padding:12px;background:#f7faff;border-radius:6px;min-width:0}.metric b{display:block;font-size:24px;color:#1268bb;line-height:1.4}.metric small{display:block;color:#52667e;white-space:normal}.studybox{border:1px solid #dce3ea;border-radius:7px;padding:12px;margin:12px 0}.checkline{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e1e8ef;padding:8px 0}.ok{color:#18714d}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compare .copy{overflow-wrap:anywhere}progress{width:100%;accent-color:#1268bb}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1268bb;outline-offset:2px}details summary{cursor:pointer;color:#1268bb;font-weight:600;margin:8px 0}dialog button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:800px){nav button{width:14.2%;font-size:9px}nav svg{width:18px;height:18px}.compare{grid-template-columns:1fr}.checkline{align-items:flex-start}.studygrid{gap:7px}.metric{padding:9px}.metric b{font-size:20px}}
+
+/* v5 independent practice desk; compact interaction toolbar, light record panes. */
+:root{color-scheme:light}
+body{--b:#d8e1e9;--blue:#215f95;--muted:#657589;background:#f4f7fa;color:#243449;font-size:13px}
+button,input,select,textarea{font-size:inherit}
+button{white-space:normal;min-width:0;min-height:32px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1a7bc7;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary,.primary:hover{background:#215f95}.primary:hover{background:#184e7d}
+#app{grid-template-columns:74px 244px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr) 30px;min-width:0}
+nav{background:#223a50;gap:5px;padding:0 4px 9px;min-width:0}
+nav button{flex-direction:column;gap:3px;width:100%;height:50px;padding:4px;color:#dce8f0;font-size:10px}
+nav button svg{height:18px;width:18px}
+nav .brand{background:#2a567a}
+.brandText{display:flex;flex-direction:column;min-width:0;flex-shrink:0;gap:3px}
+.brandText strong{font-size:14px;letter-spacing:1.2px}
+.brandText small{font-size:10px;color:#667587}
+header{background:#fff;gap:10px;padding:0 12px;min-width:0}
+header b{font-size:14px;white-space:nowrap}
+.toolbar{gap:2px;min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.toolbar button{padding:6px;color:#356b91}
+.toolbar svg{width:17px;height:17px}
+.badge{background:#e3edf4;color:#365d79}
+aside{background:#f5f7fa;padding:11px 14px}
+aside label{margin:14px 0 5px;font-size:11px}
+aside .bar{gap:3px}
+aside .line{margin-top:6px}
+aside .detailActions{display:grid;grid-template-columns:1fr;gap:3px;margin-top:12px}
+aside .detailActions button{width:100%;justify-content:flex-start}
+.value,.sender,.letter,.copy,.item,.historyEntry,.checkline,.resultRow,.studybox{overflow-wrap:anywhere;min-width:0}
+.pill{display:inline-block;line-height:1.25;font-size:11px;padding:4px 8px;border:1px solid #c5d9e8;border-radius:4px;background:#e6eff7;color:#245982}
+.pill.open{background:#e6eff7;color:#245982}
+.pill.pending{background:#fff1d6;border-color:#e9cf9e;color:#865c0c}
+.pill.resolved{background:#e3f5eb;border-color:#bee5d0;color:#246a49}
+.pill.transferred{background:#ede8fa;border-color:#dcd0f4;color:#63449f}
+.pill.blocked{background:#fff0ef;border-color:#f1cbca;color:#a83b33}
+main{background:white;overflow:hidden}
+.subject{padding:11px 17px;background:#fff;border-bottom:1px solid #bdccd7}
+.subject h1{font-size:16px;font-weight:600}
+.subject .mailActions{margin-top:6px;gap:6px}
+.mailActions button{padding:7px 9px;font-size:12px}
+.mail{padding:13px 20px;min-height:0}
+.sender{align-items:flex-start}
+.sender .grow small{display:block;line-height:1.45}
+.sender .avatar{background:#e3edf5;color:#295e83}
+.notice{border-color:#e6bfc0;background:#fff5f4;color:#9d4746;margin:14px 0 13px}
+.letter{line-height:1.65;white-space:pre-wrap}
+.lower{height:43%;min-width:0;min-height:145px;background:#fff}
+.tabs{padding:0 8px;gap:0;flex-wrap:wrap;overflow:visible}
+.tabs button{padding:10px 9px;font-size:12px;white-space:normal;min-height:40px}
+.tabs .active{color:#205d94}
+.scroll{min-width:0;max-width:100%;overflow:auto}
+.tools{display:flex;gap:6px;align-items:center}
+table{table-layout:fixed;white-space:normal}
+td,th{padding:10px 11px;overflow-wrap:anywhere}
+th{background:#f0f4f8}
+footer{background:#f5f7fa}
+dialog{width:min(710px,calc(100vw - 22px));max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;border-radius:9px}
+dialog .bar{padding:11px 14px;background:#f3f7fb}
+dialog .bar h2{overflow-wrap:anywhere}
+dialog .pad{padding:14px 18px}
+dialog label{margin:12px 0 5px}
+dialog input,dialog select,dialog textarea{width:100%;max-width:100%;min-width:0}
+textarea{resize:vertical}
+.actions{gap:7px;flex-wrap:wrap}
+.actions button{max-width:100%;min-height:38px}
+.item{display:block;width:100%;text-align:left;white-space:normal}
+.item small{font-size:11px}
+.inlineError{color:#a9382b;font-size:12px;margin-top:3px}
+[aria-invalid="true"]{border:1px solid #b94134;background:#fff8f7}
+.resultRow,.historyEntry{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #dfe7ee}
+.resultRow small{display:block}
+.routeFeedback{margin-top:8px}
+.sectionLabel{font-weight:600;font-size:17px;margin-bottom:6px}
+.composeBadge{display:flex;gap:6px;flex-wrap:wrap}
+.message-out{margin-top:16px;border-top:1px solid var(--b);padding:10px 0}
+.queueTabs{align-items:stretch;gap:5px}
+.queueTabs button{padding:7px 9px}
+.studygrid,.compare{min-width:0}
+#toast:not(:empty){z-index:10;max-width:calc(100vw - 24px);width:max-content;text-align:center;overflow-wrap:anywhere;bottom:44px}
+@media(max-width:1120px) and (min-width:801px){
+ #app{grid-template-columns:62px 204px minmax(0,1fr)}
+ header .toolbar button:nth-child(n+8):not(:last-child){display:none}
+ .brandText small{display:none} .tabs button{padding:7px 8px}
+}
+@media(max-width:800px){
+ #app{display:flex;flex-direction:column;width:100%;height:100dvh;overflow:hidden}
+ header{flex:none;min-height:56px;padding:0 10px;gap:8px}
+ header .brandText strong{font-size:12px;letter-spacing:.4px}
+ header .brandText small{font-size:9px;max-width:126px}
+ header b{font-size:11px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+ header .toolbar,header .avatar,header .sep,aside,footer,.desktop{display:none!important}
+ header .badge{padding:4px 6px;font-size:10px}
+ nav{align-items:stretch;flex-direction:row;justify-content:space-around;gap:0;padding:3px 2px calc(3px + env(safe-area-inset-bottom));flex:none}
+ nav button{flex:1 1 0;min-width:0;height:54px;margin:0;padding:3px 0;font-size:9px;line-height:1.2}
+ nav button svg{width:20px;height:20px}
+ main{flex:1 1 0;display:block;overflow-y:auto;overflow-x:hidden}
+ .bar.mobileInfo{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 8px;min-height:45px;background:#f4f7fa}
+ .mobileInfo .grow{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden}
+ .mobileInfo .grow small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mobileInfo button{padding:4px;font-size:11px}
+ .mobileInfo .pill{font-size:10px;padding:3px 5px}
+ .subject{position:static;padding:9px 10px}
+ .subject h1{font-size:14px}
+ .subject .mailActions{gap:5px;flex-wrap:wrap}
+ .mailActions .grow{display:none}
+ .mailActions button{font-size:11px;padding:7px 8px}
+ .mailActions svg{width:15px;height:15px}
+ .mailActions .pill{font-size:10px}
+ .mail{padding:11px 13px;overflow:visible}
+ .notice{margin:12px 0;font-size:11px}
+ .letter{font-size:13px;line-height:1.65}
+ .lower{height:auto;min-height:200px}
+ .tabs{display:flex;flex-wrap:wrap;overflow:visible;padding:0 7px}
+ .tabs button{font-size:11px;min-height:33px;padding:8px 6px}
+ .scroll{overflow:visible}
+ .tools{padding:4px 10px;flex-wrap:wrap}
+ table.contactTable,table.contactTable tbody,table.contactTable tr,table.contactTable td{display:block;width:100%}
+ table.contactTable thead{display:none}
+ table.contactTable td{display:grid;grid-template-columns:40% minmax(0,1fr);gap:9px;align-items:center;text-align:left;padding:7px 12px}
+ table.contactTable td::before{content:attr(data-label);color:#60748a;font-weight:600;font-size:11px}
+ table.contactTable td button{justify-content:flex-start}
+ dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 18px)}
+ dialog .pad{padding:12px}
+ dialog .bar h2{font-size:15px}
+ dialog input,dialog select,dialog textarea{font-size:16px}
+ .studygrid{gap:6px}
+ .metric{padding:9px;min-width:0}
+ .compare{display:grid;grid-template-columns:1fr}
+ .checkline{flex-wrap:wrap;gap:5px}
+ .checkline button{max-width:100%;white-space:normal}
+ .copy{white-space:pre-wrap;word-break:break-word}
+ .resultRow{align-items:flex-start}
+ #toast:not(:empty){bottom:64px}
+}
